@@ -42,16 +42,22 @@ fra_4326 <- GISSB::address_to_coords(zip_code = postnummere,
 fra_4326
 
 ## ----eval=TRUE----------------------------------------------------------------
-leaflet::leaflet(width = "100%") %>%
-  leaflet::addTiles() %>%
-  leaflet::addMarkers(data = fra_4326$geometry)
+if (!is.null(fra_4326)) {
+  leaflet::leaflet(width = "100%") %>%
+    leaflet::addTiles() %>%
+    leaflet::addMarkers(data = fra_4326$geometry)
+}
 
 ## ----eval=TRUE----------------------------------------------------------------
-fra <- GISSB::coords_to_google(fra)
-fra$coords_google
+if (!is.null(fra)) {
+  fra <- GISSB::coords_to_google(fra)
+  fra$coords_google
+}
 
-til <- GISSB::coords_to_google(til)
-til$coords_google
+if (!is.null(til)) {
+  til <- GISSB::coords_to_google(til)
+  til$coords_google
+}
 
 ## ----eval=FALSE---------------------------------------------------------------
 # vegnett <- sf::read_sf("vegnettRuteplan_FGDB_20210528.gdb", 'ERFKPS')
@@ -92,8 +98,8 @@ knitr::include_graphics(paste0(here::here(), "/vignettes/images/vegnett_2021.png
 # to_node <- GISSB::coords_to_node(coords = til, direction = "to", membership = TRUE)
 
 ## ----eval=FALSE---------------------------------------------------------------
-# avstand_min <- GISSB::shortest_path_igraph(from_node_ID = from_node$from_node,
-#                            to_node_ID = to_node$to_node,
+# avstand_min <- GISSB::shortest_path_igraph(from_node_ID = from_node$from_nodeID,
+#                            to_node_ID = to_node$to_nodeID,
 #                            unit = "minutes",
 #                            path = F)
 # 
@@ -102,8 +108,8 @@ knitr::include_graphics(paste0(here::here(), "/vignettes/images/vegnett_2021.png
 #        " timer og ",
 #        round(avstand_min$length, digits = 0)-as.numeric(substr(avstand_min$length/60, 1, 1))*60, " minutter")
 # 
-# avstand_meter <- GISSB::shortest_path_igraph(from_node_ID = from_node$from_node,
-#                                  to_node_ID = to_node$to_node,
+# avstand_meter <- GISSB::shortest_path_igraph(from_node_ID = from_node$from_nodeID,
+#                                  to_node_ID = to_node$to_nodeID,
 #                                  unit = "meters",
 #                                  path = F)
 # 
@@ -113,8 +119,8 @@ knitr::include_graphics(paste0(here::here(), "/vignettes/images/vegnett_2021.png
 # 
 
 ## ----eval=FALSE---------------------------------------------------------------
-# path <- GISSB::shortest_path_igraph(from_node_ID = from_node$from_node,
-#                            to_node_ID = to_node$to_node,
+# path <- GISSB::shortest_path_igraph(from_node_ID = from_node$from_nodeID,
+#                            to_node_ID = to_node$to_nodeID,
 #                            unit = "minutes",
 #                            path = TRUE)
 # 
@@ -124,15 +130,15 @@ knitr::include_graphics(paste0(here::here(), "/vignettes/images/vegnett_2021.png
 # GISSB::path_leaflet(path)
 
 ## ----eval=FALSE---------------------------------------------------------------
-# avstand_cpp_min <- GISSB::shortest_path_cppRouting(from_node$from_node,
-#                                        to_node$to_node,
+# avstand_cpp_min <- GISSB::shortest_path_cppRouting(from_node$from_nodeID,
+#                                        to_node$to_nodeID,
 #                                        unit = "minutes",
 #                                        graph_cppRouting_object = graph_cppRouting_minutes)
 # 
 # avstand_cpp_min
 # 
-# avstand_cpp_meter <- GISSB::shortest_path_cppRouting(from_node$from_node,
-#                                        to_node$to_node,
+# avstand_cpp_meter <- GISSB::shortest_path_cppRouting(from_node$from_nodeID,
+#                                        to_node$to_nodeID,
 #                                        unit = "meters",
 #                                        graph_cppRouting_object = graph_cppRouting_meters)
 # 
@@ -172,19 +178,19 @@ knitr::include_graphics(paste0(here::here(), "/vignettes/images/vegnett_2021.png
 # 
 # from_node
 # 
-# avstand_cpp <- GISSB::shortest_path_cppRouting(unique(from_node$from_node),
-#                                        unique(to_node$to_node),
+# avstand_cpp <- GISSB::shortest_path_cppRouting(unique(from_node$from_nodeID),
+#                                        unique(to_node$to_nodeID),
 #                                        unit = "minutes")
 # avstand_cpp
 # 
-# avstand_cpp_min <- GISSB::shortest_path_cppRouting(unique(from_node$from_node),
-#                                        unique(to_node$to_node),
+# avstand_cpp_min <- GISSB::shortest_path_cppRouting(unique(from_node$from_nodeID),
+#                                        unique(to_node$to_nodeID),
 #                                        unit = "minutes",
 #                                        dist = "min")
 # avstand_cpp_min
 # 
-# avstand_cpp_max <- GISSB::shortest_path_cppRouting(unique(from_node$from_node),
-#                                        unique(to_node$to_node),
+# avstand_cpp_max <- GISSB::shortest_path_cppRouting(unique(from_node$from_nodeID),
+#                                        unique(to_node$to_nodeID),
 #                                        unit = "minutes",
 #                                        dist = "max")
 # avstand_cpp_max
